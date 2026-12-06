@@ -6,8 +6,8 @@ P = {m: {k: float(v or 0) for k, v in p.items() if k in ("prompt", "completion",
 def nocache(r): p = P[r["model"]]; return r["prompt_tokens"] * p["prompt"] + r["completion_tokens"] * p["completion"]
 def ideal(r, prev):  # whole previous prompt read from cache, new tokens written (if write-priced) or billed normally
     p = P[r["model"]]; c = min(prev, r["prompt_tokens"]) if prev else 0; new = r["prompt_tokens"] - c
-    w = p["input_cache_write"] or p["prompt"]
-    return c * (p["input_cache_read"] or p["prompt"]) + new * w + r["completion_tokens"] * p["completion"]
+    w = p.get("input_cache_write") or p["prompt"]
+    return c * (p.get("input_cache_read") or p["prompt"]) + new * w + r["completion_tokens"] * p["completion"]
 runs = collections.defaultdict(list)
 for r in ok: runs[(r["model"], r["arm"], r["run"])].append(r)
 agg = collections.defaultdict(lambda: collections.Counter())
@@ -32,6 +32,13 @@ for m in models:
         hit = g["ct"] / g["pt"]; exp = 1 - g["ideal"] / g["nocache"]; act = 1 - g["actual"] / g["nocache"]
         t6 = g["t6_ct"] / g["t6_pt"] if g["t6_pt"] else 0; res[(m, a)] = (hit, exp, act)
         L.append(f"| {m} | {a} | {hit:.0%} | {exp:.0%} | {act:.0%} | {100*(exp-act):+.0f} | {t6:.0%} | {', '.join(sorted(map(str, provs[(m, a)])))} |")
+# provider breakdown: same model, different provider -> hit rate vs price actually paid
+L += ["", "## By provider (all arms)", "", "| model | provider | arm | calls | hit rate | $ per 1M prompt tokens |", "|---|---|---|---|---|---|"]
+pv = collections.defaultdict(lambda: collections.Counter())
+for r in ok:
+    g = pv[(r["model"], str(r["provider"]), r["arm"])]; g["n"] += 1; g["ct"] += r["cached_tokens"]; g["pt"] += r["prompt_tokens"]; g["cost"] += r["cost"]
+for (m, prov, a), g in sorted(pv.items()):
+    L.append(f"| {m} | {prov} | {a} | {g['n']} | {g['ct']/g['pt']:.0%} | {1e6*g['cost']/g['pt']:.3f} |")
 open("RESULTS.md", "w").write("\n".join(L) + "\n"); print("\n".join(L))
 # chart: grouped bars of hit rate per arm per model
 W, H, bw = 760, 300, 40; cols = ["#4e79a7", "#f28e2b", "#59a14f"]
