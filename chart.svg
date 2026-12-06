@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" font-family="sans-serif" font-size="11">
+<text x="120" y="320" text-anchor="middle">baseline</text>
+<rect x="60" y="45.015736360129125" width="36" height="254.98426363987087" fill="#4e79a7"/><text x="78" y="42.015736360129125" text-anchor="middle">91%</text>
+<rect x="100" y="49.61055890500245" width="36" height="250.38944109499755" fill="#f28e2b"/><text x="118" y="46.61055890500245" text-anchor="middle">89%</text>
+<rect x="140" y="117.98224632229895" width="36" height="182.01775367770105" fill="#59a14f"/><text x="158" y="114.98224632229895" text-anchor="middle">65%</text>
+<text x="260" y="320" text-anchor="middle">timestamp</text>
+<rect x="200" y="300.0" width="36" height="0.0" fill="#4e79a7"/><text x="218" y="297.0" text-anchor="middle">0%</text>
+<rect x="240" y="300.0" width="36" height="0.0" fill="#f28e2b"/><text x="258" y="297.0" text-anchor="middle">0%</text>
+<rect x="280" y="300.0" width="36" height="0.0" fill="#59a14f"/><text x="298" y="297.0" text-anchor="middle">0%</text>
+<text x="400" y="320" text-anchor="middle">early_tools</text>
+<rect x="340" y="70.30881045110243" width="36" height="229.69118954889757" fill="#4e79a7"/><text x="358" y="67.30881045110243" text-anchor="middle">82%</text>
+<rect x="380" y="45.8465780403742" width="36" height="254.1534219596258" fill="#f28e2b"/><text x="398" y="42.8465780403742" text-anchor="middle">91%</text>
+<rect x="420" y="72.91234483283833" width="36" height="227.08765516716167" fill="#59a14f"/><text x="438" y="69.91234483283833" text-anchor="middle">81%</text>
+<text x="540" y="320" text-anchor="middle">pinned</text>
+<rect x="480" y="45.01624431448994" width="36" height="254.98375568551006" fill="#4e79a7"/><text x="498" y="42.01624431448994" text-anchor="middle">91%</text>
+<rect x="520" y="49.852250684360314" width="36" height="250.1477493156397" fill="#f28e2b"/><text x="538" y="46.852250684360314" text-anchor="middle">89%</text>
+<rect x="560" y="300" width="36" height="0" fill="#59a14f"/><text x="578" y="297" text-anchor="middle">0%</text>
+<text x="680" y="320" text-anchor="middle">pause</text>
+<rect x="620" y="63.20812182741119" width="36" height="236.7918781725888" fill="#4e79a7"/><text x="638" y="60.20812182741119" text-anchor="middle">85%</text>
+<rect x="660" y="55.35568590532742" width="36" height="244.64431409467258" fill="#f28e2b"/><text x="678" y="52.35568590532742" text-anchor="middle">87%</text>
+<rect x="700" y="84.86007823582514" width="36" height="215.13992176417486" fill="#59a14f"/><text x="718" y="81.86007823582514" text-anchor="middle">77%</text>
+<rect x="60" y="335" width="10" height="10" fill="#4e79a7"/><text x="75" y="344">anthropic/claude-haiku-5.5</text>
+<rect x="290" y="335" width="10" height="10" fill="#f28e2b"/><text x="305" y="344">deepseek/deepseek-chat-v3.1</text>
+<rect x="520" y="335" width="10" height="10" fill="#59a14f"/><text x="535" y="344">openai/gpt-4.1-nano</text>
+<text x="10" y="14">cache hit rate (cached/prompt tokens, turns 2-10)</text></svg>

@@ -6,8 +6,8 @@ P = {m: {k: float(v or 0) for k, v in p.items() if k in ("prompt", "completion",
 def nocache(r): p = P[r["model"]]; return r["prompt_tokens"] * p["prompt"] + r["completion_tokens"] * p["completion"]
 def ideal(r, prev):  # whole previous prompt read from cache, new tokens written (if write-priced) or billed normally
     p = P[r["model"]]; c = min(prev, r["prompt_tokens"]) if prev else 0; new = r["prompt_tokens"] - c
-    w = p["input_cache_write"] or p["prompt"]
-    return c * (p["input_cache_read"] or p["prompt"]) + new * w + r["completion_tokens"] * p["completion"]
+    w = p.get("input_cache_write") or p["prompt"]
+    return c * (p.get("input_cache_read") or p["prompt"]) + new * w + r["completion_tokens"] * p["completion"]
 runs = collections.defaultdict(list)
 for r in ok: runs[(r["model"], r["arm"], r["run"])].append(r)
 agg = collections.defaultdict(lambda: collections.Counter())
