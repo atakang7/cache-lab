@@ -18,3 +18,26 @@ Calls OK: 700 / 750. Total spend: $0.5524.
 | openai/gpt-4.1-nano | timestamp | 0% | 58% | -0% | +58 | 0% | Azure |
 | openai/gpt-4.1-nano | early_tools | 81% | 61% | 53% | +8 | 83% | Azure |
 | openai/gpt-4.1-nano | pause | 77% | 58% | 53% | +5 | 54% | Azure |
+
+## By provider (all arms)
+
+| model | provider | arm | calls | hit rate | $ per 1M prompt tokens |
+|---|---|---|---|---|---|
+| anthropic/claude-haiku-5.5 | Anthropic | pinned | 50 | 90% | 0.023 |
+| anthropic/claude-haiku-5.5 | Claude Platform on AWS | baseline | 50 | 89% | 0.025 |
+| anthropic/claude-haiku-5.5 | Claude Platform on AWS | early_tools | 50 | 83% | 0.032 |
+| anthropic/claude-haiku-5.5 | Claude Platform on AWS | pause | 50 | 85% | 0.029 |
+| anthropic/claude-haiku-5.5 | Claude Platform on AWS | timestamp | 50 | 0% | 0.127 |
+| deepseek/deepseek-chat-v3.1 | CoreWeave | baseline | 21 | 88% | 0.241 |
+| deepseek/deepseek-chat-v3.1 | CoreWeave | early_tools | 34 | 89% | 0.240 |
+| deepseek/deepseek-chat-v3.1 | CoreWeave | pause | 20 | 85% | 0.249 |
+| deepseek/deepseek-chat-v3.1 | CoreWeave | timestamp | 27 | 0% | 0.504 |
+| deepseek/deepseek-chat-v3.1 | DeepInfra | baseline | 29 | 88% | 0.146 |
+| deepseek/deepseek-chat-v3.1 | DeepInfra | early_tools | 16 | 92% | 0.143 |
+| deepseek/deepseek-chat-v3.1 | DeepInfra | pause | 30 | 90% | 0.144 |
+| deepseek/deepseek-chat-v3.1 | DeepInfra | pinned | 50 | 90% | 0.144 |
+| deepseek/deepseek-chat-v3.1 | DeepInfra | timestamp | 23 | 0% | 0.253 |
+| openai/gpt-4.1-nano | Azure | baseline | 50 | 65% | 0.057 |
+| openai/gpt-4.1-nano | Azure | early_tools | 50 | 78% | 0.049 |
+| openai/gpt-4.1-nano | Azure | pause | 50 | 78% | 0.047 |
+| openai/gpt-4.1-nano | Azure | timestamp | 50 | 0% | 0.102 |
